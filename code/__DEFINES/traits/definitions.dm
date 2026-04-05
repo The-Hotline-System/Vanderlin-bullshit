@@ -345,6 +345,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_SEEDKNOW "Seed Knower"
 #define TRAIT_NOBLE_BLOOD	"Noble Blooded"
 #define TRAIT_NOBLE_POWER	"Noble Authority"
+#define TRAIT_AASIMAR_STASIS    "Celestial Rest"
 #define TRAIT_EMPATH "Empath"
 #define TRAIT_BREADY "Battleready"
 #define TRAIT_BLINDFIGHTING "Sixth-Sense"

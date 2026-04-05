@@ -144,11 +144,15 @@
 	if(!.)
 		return
 	ADD_TRAIT(owner, TRAIT_KNOCKEDOUT, TRAIT_STATUS_EFFECT(id))
+	if(HAS_TRAIT(owner, TRAIT_AASIMAR_STASIS))
+		owner.apply_status_effect(/datum/status_effect/aasimar_stasis)
 
 	owner.cmode = FALSE
 	owner.set_typing_indicator(FALSE)
 
 /datum/status_effect/incapacitating/sleeping/on_remove()
+	if(HAS_TRAIT(owner, TRAIT_AASIMAR_STASIS))
+		owner.remove_status_effect(/datum/status_effect/aasimar_stasis)
 	REMOVE_TRAIT(owner, TRAIT_KNOCKEDOUT, TRAIT_STATUS_EFFECT(id))
 	owner.refresh_looping_ambience()
 
@@ -168,18 +172,19 @@
 	var/mob/living/carbon/human/human_owner = ishuman(owner) ? owner : null
 
 	if(!sleptonground)
-		if(!(locate(/obj/structure/bed) in owner.loc) && !(locate(/obj/structure/table) in owner.loc))
-			sleptonground = TRUE
-		else
-			for(var/obj/structure/bed/bed in owner.loc)
-				if(bed.type == /obj/structure/bed/sleepingbag)
-					sleptonground = TRUE
-					break
+		if(owner.body_position == LYING_DOWN)
+			if(!(locate(/obj/structure/bed) in owner.loc) && !(locate(/obj/structure/table) in owner.loc))
+				sleptonground = TRUE
+			else
+				for(var/obj/structure/bed/bed in owner.loc)
+					if(bed.type == /obj/structure/bed/sleepingbag)
+						sleptonground = TRUE
+						break
 
 	human_owner?.drunkenness *= 0.997 //reduce drunkenness by 0.3% per tick, 6% per 2 seconds
 	if(prob(20))
 		carbon_owner?.handle_dreams()
-		if(prob(10) && owner.health > owner.crit_threshold)
+		if(prob(10) && owner.health > owner.crit_threshold && !HAS_TRAIT(owner, TRAIT_AASIMAR_STASIS))
 			owner.emote("snore")
 
 /atom/movable/screen/alert/status_effect/asleep

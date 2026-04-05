@@ -120,7 +120,6 @@
 	SIGNAL_HANDLER
 	mobility_flags |= MOBILITY_PULL
 
-
 /// Called when [TRAIT_INCAPACITATED] is added to the mob.
 /mob/living/proc/on_incapacitated_trait_gain(datum/source)
 	SIGNAL_HANDLER
@@ -206,6 +205,17 @@
 	var/datum/component/strongpull = GetComponent(/datum/component/strong_pull)
 	if(strongpull)
 		strongpull.RemoveComponent()
+
+/// Called when dded to the mob.
+/mob/living/proc/on_aasimar_stasis_trait_gain(datum/source)
+	SIGNAL_HANDLER
+	add_spell(/datum/action/cooldown/spell/undirected/eternal_vigilance)
+
+/// Called when [TRAIT_AASIMAR_STASIS] is removed from the mob.
+/mob/living/proc/on_aasimar_stasis_trait_loss(datum/source)
+	SIGNAL_HANDLER
+	remove_spell(/datum/action/cooldown/spell/undirected/eternal_vigilance)
+
 
 ///From [element/movetype_handler/on_movement_type_trait_gain()]
 /mob/living/proc/on_movement_type_flag_enabled(datum/source, trait)

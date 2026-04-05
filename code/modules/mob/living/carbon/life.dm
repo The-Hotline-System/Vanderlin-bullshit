@@ -962,6 +962,20 @@ All effects don't start immediately, but rather get worse over time; the rate is
 				fallingas -= 5
 			else
 				adjust_energy((max_energy * 0.01))
+		// Just so they can sleep upright as part of deep stasis. Evil code.
+		else if(HAS_TRAIT(src, TRAIT_AASIMAR_STASIS))
+			if(eyesclosed && !cant_fall_asleep || (eyesclosed && !(fallingas >= 10 && cant_fall_asleep)))
+				if(!fallingas)
+					to_chat(src, span_warning("I'll enter stasis soon..."))
+				fallingas++
+				if(fallingas > 25)
+					Sleeping(300)
+			else if(eyesclosed && fallingas >= 10 && cant_fall_asleep)
+				if(fallingas != 13)
+					to_chat(src, span_boldwarning("I can't enter stasis...[cause]"))
+				fallingas -= 5
+			else
+				adjust_energy((max_energy * 0.01))
 		else if(fallingas)
 			fallingas = 0
 		tiredness = min(tiredness + 1, 100)

@@ -41,6 +41,7 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 		"TRAIT_PUSHIMMUNE" = TRAIT_PUSHIMMUNE,
 		"TRAIT_STABLEHEART" = TRAIT_STABLEHEART,
 		"TRAIT_STASIS" = TRAIT_STASIS,
+		"TRAIT_AASIMAR_STASIS" = TRAIT_AASIMAR_STASIS,
 		"TRAIT_RESISTHEAT" = TRAIT_RESISTHEAT,
 		"TRAIT_RESISTHEATHANDS" = TRAIT_RESISTHEATHANDS,
 		"TRAIT_RESISTCOLD" = TRAIT_RESISTCOLD,
@@ -125,6 +126,7 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 		"Seed Knower" = TRAIT_SEEDKNOW,
 		"Noble Blooded" = TRAIT_NOBLE_BLOOD,
 		"Recognised Noble" = TRAIT_NOBLE_POWER,
+		"Celestial Rest" = TRAIT_AASIMAR_STASIS,
 		"Empath" = TRAIT_EMPATH,
 		"Battleready" = TRAIT_BREADY,
 		"Sixth-Sense" = TRAIT_BLINDFIGHTING,
@@ -328,6 +330,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_COIN_ILLITERATE = span_info("I care little for the concept of coins and prefer to barter via other means."),
 	TRAIT_LUCKY_COOK = span_info("Xylix smiles upon my cooking, I often end up with impossible amounts of extra goods..."),
 	TRAIT_ABOMINATION = span_info("I am an abomination, others will recognise me for what I am"),
+	TRAIT_AASIMAR_STASIS = span_info("I am able to enter deep stasis by rest, or soft stasis at will."),
 ))
 
 /// value -> trait name, generated on use from trait_by_type global

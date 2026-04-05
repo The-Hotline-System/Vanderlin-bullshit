@@ -9,3 +9,6 @@
 
 	RegisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_CRATEMOVER), PROC_REF(on_cratemover_trait_gain))
 	RegisterSignal(src, SIGNAL_REMOVETRAIT(TRAIT_CRATEMOVER), PROC_REF(on_cratemover_trait_loss))
+
+	RegisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_AASIMAR_STASIS), PROC_REF(on_aasimar_stasis_trait_gain))
+	RegisterSignal(src, SIGNAL_REMOVETRAIT(TRAIT_AASIMAR_STASIS), PROC_REF(on_aasimar_stasis_trait_loss))
